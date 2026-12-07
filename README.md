@@ -16,6 +16,8 @@ Run a powerful Qwen4 MoE model locally on consumer-grade hardware — without re
 
 Built by **Future Diffusion**.
 
+[🇪🇸 Leer en español](README.es.md) · [🤗 Exact model download](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ2_S)
+
 [![Windows](https://img.shields.io/badge/OS-Windows-blue?style=flat-square)](https://www.microsoft.com/windows)
 [![NVIDIA CUDA](https://img.shields.io/badge/Backend-NVIDIA%20CUDA%2012.4-76B900?style=flat-square&logo=nvidia)](https://developer.nvidia.com/cuda-toolkit)
 [![Tested on 8GB VRAM](https://img.shields.io/badge/Tested%20on-8GB%20VRAM-FF6600?style=flat-square)](https://www.nvidia.com/en-us/geforce/graphics-cards/rtx-4060/)
@@ -77,6 +79,21 @@ This is the configuration we developed and tested against. It is **not** a unive
 | Context | 32768 tokens |
 
 Other NVIDIA 8 GB GPUs with similar specifications may benefit, but we do not claim certified compatibility with untested hardware.
+
+## Model & Runtime
+
+**Exact model:** Qwen4-35B-A3B · **Quantization:** Unsloth Dynamic UD-IQ2_S (GGUF) · **Total download:** ~25.5 GB (23.8 GiB).
+
+🤗 **[Download the exact model on Hugging Face](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ2_S)**
+
+| Required file | Approx. size | Download |
+|---|---:|---|
+| `Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf` | 14 GB | [Part 1](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf) |
+| `Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf` | 11.5 GB | [Part 2](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf) |
+
+Download **both parts**, keep them together in the same directory with their original filenames, and select the model location during installation. The server loads the second part automatically. Use this exact quantization to reproduce Turbo Max benchmarks rather than substituting another GGUF variant.
+
+Model weights are not bundled with this repository. The model and quantization belong to their respective authors. Reference runtime: llama.cpp b12973, CUDA 12.4.
 
 ## 🚀 Quick Start
 
@@ -180,7 +197,7 @@ If Turbo Max helps you run larger models on the hardware you already own, consid
 
 - **Qwen / Alibaba Cloud** — Qwen4-35B-A3B base model
 - **ggerganov / llama.cpp contributors** — llama.cpp runtime (b12973, CUDA 12.4)
-- **Quantization author** — IQ2_S quantization of Qwen4-35B-A3B-UD (see `THIRD_PARTY_NOTICES.md`)
+- **[Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)** — UD-IQ2_S GGUF quantization of Qwen4-35B-A3B
 - **NVIDIA** — CUDA 12.4
 
 This project is an optimized distribution, configuration set and installer tooling. We are not the creators of the base model nor of llama.cpp.
