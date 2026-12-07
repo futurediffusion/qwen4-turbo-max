@@ -1,0 +1,36 @@
+# Qwen4 Turbo Max — .gitignore
+# Do not commit models, runtimes, logs, or local state.
+
+# Models (GGUF) — never committed; obtained by the user from the authorized source
+models/
+*.gguf
+*.gguf.*
+
+# Runtime binaries (llama.cpp + CUDA DLLs) — downloaded by the installer
+runtime/
+*.dll
+*.exe
+*.zip
+
+# Local state and logs — machine-specific
+logs/
+install-state.json
+server.state.json
+*.log
+
+# Benchmark outputs (user-generated); keep reference-results.json only
+benchmarks/last-benchmark.json
+benchmarks/benchmark-*.json
+
+# OS junk
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Editor / environment
+.vscode/
+.idea/
+*.pyc
+__pycache__/
+*.env
+.env.*

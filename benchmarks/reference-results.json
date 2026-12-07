@@ -1,0 +1,107 @@
+{
+  "title": "Qwen4 Turbo Max — Reference Results",
+  "version": "v1.0.0",
+  "profile": "turbo-max-32k",
+  "runtime": "llama.cpp b12973 CUDA 12.4",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "vramGb": 8,
+    "cpu": "Intel Core i5-11400F",
+    "threads": 12,
+    "ramGb": 16,
+    "os": "Windows 11",
+    "backend": "CUDA 12.4"
+  },
+  "model": {
+    "name": "Qwen4-35B-A3B-UD-IQ2_S",
+    "quantization": "IQ2_S",
+    "files": [
+      "Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf",
+      "Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf"
+    ],
+    "approxTotalSizeGb": 25.5
+  },
+  "contextTokens": 32768,
+  "vramPeakGb": 7.6,
+  "results": [
+    {
+      "label": "Decode sustained warm",
+      "metric": "decode_tps",
+      "value": 34,
+      "unit": "tokens/s",
+      "condition": "warm cache",
+      "source": "server log print_timing (b12973)"
+    },
+    {
+      "label": "Decode productive verified",
+      "metric": "decode_tps",
+      "value": 34.35,
+      "unit": "tokens/s",
+      "condition": "measured, verified",
+      "source": "historical measurement (b12973)"
+    },
+    {
+      "label": "Decode warm short context",
+      "metric": "decode_tps",
+      "value": 38,
+      "unit": "tokens/s",
+      "condition": "warm cache, short context",
+      "source": "historical measurement (b12973)",
+      "note": "Up to 38 tokens/s observed on reference hardware under warm-cache conditions. Not a sustained guarantee."
+    },
+    {
+      "label": "Decode long context",
+      "metric": "decode_tps",
+      "value": 30.15,
+      "unit": "tokens/s",
+      "condition": "long context",
+      "source": "historical measurement (b12973)"
+    },
+    {
+      "label": "Prefill cold",
+      "metric": "prefill_tps",
+      "value": 86,
+      "unit": "tokens/s",
+      "condition": "first request, mmap from disk",
+      "source": "server log print_timing (b12973)"
+    },
+    {
+      "label": "Prefill warm cache reused",
+      "metric": "prefill_tps",
+      "value": 412,
+      "unit": "tokens/s",
+      "condition": "graph reuse / warm cache",
+      "source": "server log print_timing (b12973)"
+    },
+    {
+      "label": "Historical 24,157 in / 512 out — prefill",
+      "metric": "prefill_tps",
+      "value": 682.44,
+      "unit": "tokens/s",
+      "condition": "warm cache",
+      "source": "historical measurement (b12973)"
+    },
+    {
+      "label": "Historical 24,157 in / 512 out — decode",
+      "metric": "decode_tps",
+      "value": 30.15,
+      "unit": "tokens/s",
+      "condition": "Turbo Max",
+      "source": "historical measurement (b12973)"
+    },
+    {
+      "label": "Historical 24,157 in / 512 out — total time",
+      "metric": "total_seconds",
+      "value": 52.34,
+      "unit": "s",
+      "condition": "Turbo Max",
+      "source": "historical measurement (b12973)"
+    }
+  ],
+  "notes": [
+    "Cold-start prefill is slower (weights memory-mapped from disk); later requests reuse cache and are faster.",
+    "Only llama.cpp b12973 results are reported. No b13024 or experimental results are mixed in.",
+    "Results are from the tested reference hardware and are not a universal guarantee.",
+    "VRAM peak ~7.6 GB of 8 GB on the reference system."
+  ]
+}

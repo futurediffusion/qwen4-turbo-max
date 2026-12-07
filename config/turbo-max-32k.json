@@ -1,0 +1,52 @@
+{
+  "name": "turbo-max-32k",
+  "displayName": "TURBO MAX 32K",
+  "description": "Winning production profile. MoE cache 1024 MiB (CPU share 0), 12 expert layers resident on GPU, 12 CPU threads, batch 1024 / ubatch 512, KV cache Q8_0, Flash Attention on, 32768 context, mmap + lazy loading, RAM cache 2048 MiB, single parallel sequence, MTP off. Measured on RTX 4060 8 GB / 16 GB RAM / llama.cpp b12973 CUDA 12.4 / Windows 11.",
+  "experimental": false,
+  "recommended": true,
+  "context": 32768,
+  "maxOutput": 4096,
+  "batch": 1024,
+  "ubatch": 512,
+  "gpuExperts": 12,
+  "expertCpuLayers": [12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39],
+  "kvCache": "q8_0",
+  "flashAttn": true,
+  "threads": 12,
+  "moeCacheMib": 1024,
+  "moeCacheCpuShare": 0,
+  "cacheRam": 2048,
+  "port": 8081,
+  "host": "127.0.0.1",
+  "alias": "Qwen4-35B-A3B-turbo-max",
+  "loadMode": "mmap",
+  "lazyMode": "on",
+  "fit": "off",
+  "reasoning": "off",
+  "ngl": 99,
+  "parallelSequences": 1,
+  "noWarmup": true,
+  "jinja": true,
+  "tensorOverrides": [
+    "per_layer_token_embd=CPU",
+    "blk.(12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39).ffn_.*_exps=CPU"
+  ],
+  "model": {
+    "name": "Qwen4-35B-A3B-UD-IQ2_S",
+    "files": [
+      "Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf",
+      "Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf"
+    ],
+    "approxTotalSizeGb": 25.5,
+    "quantization": "IQ2_S",
+    "note": "Two-part split GGUF. Point the installer to part 00001; part 00002 is loaded automatically by llama.cpp."
+  },
+  "runtime": {
+    "id": "llama.cpp b12973",
+    "backend": "CUDA 12.4",
+    "artifact": "llama-b12973-bin-win-cuda-12.4-x64.zip",
+    "source": "https://github.com/ggerganov/llama.cpp/releases",
+    "note": "Official llama.cpp CUDA build. The exact b12973 CUDA 12.4 build must be obtained from the authorized/official source. The installer skips download if the runtime folder already exists."
+  },
+  "notes": "Do not modify: measured winning configuration. Peak VRAM ~7.6 GB of 8 GB on reference hardware. mmap + lazy on. Do not raise moe-cache-mib above 1024."
+}
